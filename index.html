@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منصة متابعة البحوث العلمية – كلية العلوم</title>
+<meta name="description" content="منصة متابعة البحوث العلمية للكادر التدريسي – شعبة الشؤون العلمية – كلية العلوم – جامعة بابل">
+<meta name="theme-color" content="#0a1622">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="i192.png">
+<link rel="apple-touch-icon" href="i180.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://n-0.googleusercontent.com" crossorigin>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بحوثي">
+<style>
+:root{--bg:#0a1622;--ac:#0e8f86;--ac2:#22c7b5;--gold:#f2b84b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#app iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(60% 45% at 50% 30%,rgba(34,199,181,.2),transparent 70%),var(--bg);z-index:5;transition:opacity .5s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash img{width:116px;height:116px;border-radius:28px;box-shadow:0 0 0 6px rgba(34,199,181,.22),0 18px 40px -12px rgba(0,0,0,.6);animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+#splash h1{margin:6px 0 0;font-size:20px;text-align:center}#splash p{margin:0;opacity:.75;font-size:13.5px;text-align:center}
+#splash .tag{color:var(--gold);font-size:13px;opacity:.95}
+.spin{width:28px;height:28px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--ac2);border-radius:50%;animation:r 1s linear infinite;margin-top:10px}
+@keyframes r{to{transform:rotate(360deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}
+#off{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);z-index:6;text-align:center;padding:24px}
+#off.show{display:flex}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--ac);color:#fff}
+#inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;background:#fff;color:#0f1d2b;border-radius:16px;padding:10px 12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);z-index:7;max-width:520px;margin:0 auto}
+#inst.show{display:flex}#inst img{width:42px;height:42px;border-radius:11px}#inst div{flex:1;font-size:13.5px;line-height:1.5}#inst b{display:block;font-size:14.5px}
+#inst .x{background:none;border:0;font-size:20px;color:#5d6e80;cursor:pointer;padding:4px 8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><img src="i192.png" alt=""><h1>منصة متابعة البحوث العلمية</h1><p>شعبة الشؤون العلمية · كلية العلوم · جامعة بابل</p><span class="tag">بحوثك… في مكان واحد</span><div class="spin" role="status" aria-label="جارٍ التحميل"></div></div>
+<div id="off"><img src="i192.png" alt="" style="width:84px;height:84px;border-radius:20px"><h2 style="margin:0">لا يوجد اتصال بالإنترنت</h2><p style="margin:0;opacity:.8">تحتاج المنصة إلى الإنترنت. تحقّق من الاتصال ثم أعد المحاولة.</p><button class="btn" id="retry">إعادة المحاولة</button></div>
+<div id="app"></div>
+<div id="inst" role="dialog" aria-label="تثبيت التطبيق"><img src="i192.png" alt=""><div><b>ثبّت تطبيق «بحوثي»</b><span id="inst-t">أضفه إلى شاشتك الرئيسية وحدّث بحوثك بلمسة واحدة.</span></div><button class="btn" id="inst-go">تثبيت</button><button class="x" id="inst-x" aria-label="إغلاق">×</button></div>
+<script>
+"use strict";
+const APP_URL="https://script.google.com/macros/s/AKfycbyJ7YtgDr8pDalRFJ7khSG0j-oZobFQ0Eele48kesWJ-y31J8bTtHhYzSFQ5GND6KWR/exec";
+const $=i=>document.getElementById(i);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const okOrigin=o=>/^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(o)||o==="https://script.google.com";
+function load(){
+  if(!navigator.onLine){$("off").classList.add("show");return;}
+  $("off").classList.remove("show");$("splash").classList.remove("hide");
+  const src=new URLSearchParams(location.search),qs=new URLSearchParams();
+  ["t","r","nc","page"].forEach(k=>{const v=src.get(k);if(v)qs.set(k,v);});
+  /* الرابط الشخصي القادم من البريد يُحفظ لتذكّر الدخول */
+  if(src.get("t"))store.set("rp_t",src.get("t"));
+  if(!qs.get("t")&&!qs.get("r")&&!qs.get("page")){const t=store.get("rp_t");if(t)qs.set("t",t);}
+  qs.set("app","1");
+  /* نزيل الرمز من شريط العنوان بعد قراءته */
+  if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
+  const f=document.createElement("iframe");
+  f.src=APP_URL+"?"+qs.toString();f.title="منصة متابعة البحوث العلمية";
+  f.allow="clipboard-write; fullscreen";f.setAttribute("credentialless","");
+  f.addEventListener("load",()=>setTimeout(()=>$("splash").classList.add("hide"),400));
+  $("app").replaceChildren(f);
+  setTimeout(()=>$("splash").classList.add("hide"),12000);
+}
+/* تذكّرني: المنصة ترسل رمز الدخول ليُحفظ على هذا الجهاز، وتمسحه عند الخروج */
+addEventListener("message",e=>{
+  if(!okOrigin(e.origin))return;
+  const d=e.data;if(!d||typeof d!=="object"||!("rp_t" in d))return;
+  if(d.rp_t&&typeof d.rp_t==="string"&&/^\d+\.\d+\.[\w-]+$/.test(d.rp_t))store.set("rp_t",d.rp_t);else store.del("rp_t");
+});
+$("retry").addEventListener("click",load);
+addEventListener("online",()=>{if($("off").classList.contains("show"))load();});
+load();
+/* التثبيت */
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!standalone&&!store.get("inst-x"))$("inst").classList.add("show");});
+$("inst-go").addEventListener("click",async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("inst").classList.remove("show");}
+  else if(ios){$("inst-t").textContent="اضغط زر المشاركة ⬆️ في Safari ثم اختر «إضافة إلى الشاشة الرئيسية».";$("inst-go").hidden=true;}
+});
+$("inst-x").addEventListener("click",()=>{$("inst").classList.remove("show");store.set("inst-x","1");});
+if(ios&&!standalone&&!store.get("inst-x"))setTimeout(()=>$("inst").classList.add("show"),2500);
+addEventListener("appinstalled",()=>$("inst").classList.remove("show"));
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
