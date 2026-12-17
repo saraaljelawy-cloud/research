@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منصة متابعة البحوث العلمية – كلية العلوم</title>
 <meta name="description" content="منصة متابعة البحوث العلمية للكادر التدريسي – شعبة الشؤون العلمية – كلية العلوم – جامعة بابل">
-<meta name="theme-color" content="#0a1622">
+<meta name="theme-color" content="#130f33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="i192.png">
 <link rel="apple-touch-icon" href="i180.png">
@@ -16,13 +16,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="بحوثي">
 <style>
-:root{--bg:#0a1622;--ac:#0e8f86;--ac2:#22c7b5;--gold:#f2b84b}
+:root{--bg:#130f33;--ac:#5a3fe0;--ac2:#8f7bff;--gold:#ffb547}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;overflow:hidden}
 #app{position:fixed;inset:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 #app iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
-#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(60% 45% at 50% 30%,rgba(34,199,181,.2),transparent 70%),var(--bg);z-index:5;transition:opacity .5s}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(60% 45% at 50% 30%,rgba(143,123,255,.28),transparent 70%),var(--bg);z-index:5;transition:opacity .5s}
 #splash.hide{opacity:0;pointer-events:none}
-#splash img{width:116px;height:116px;border-radius:28px;box-shadow:0 0 0 6px rgba(34,199,181,.22),0 18px 40px -12px rgba(0,0,0,.6);animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+#splash img{width:116px;height:116px;border-radius:28px;box-shadow:0 0 0 6px rgba(143,123,255,.25),0 18px 40px -12px rgba(0,0,0,.6);animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
 #splash h1{margin:6px 0 0;font-size:20px;text-align:center}#splash p{margin:0;opacity:.75;font-size:13.5px;text-align:center}
 #splash .tag{color:var(--gold);font-size:13px;opacity:.95}
 .spin{width:28px;height:28px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--ac2);border-radius:50%;animation:r 1s linear infinite;margin-top:10px}
@@ -30,7 +30,7 @@
 #off{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:var(--bg);z-index:6;text-align:center;padding:24px}
 #off.show{display:flex}
 .btn{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--ac);color:#fff}
-#inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;background:#fff;color:#0f1d2b;border-radius:16px;padding:10px 12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);z-index:7;max-width:520px;margin:0 auto}
+#inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;gap:10px;background:#fff;color:#1b1450;border-radius:16px;padding:10px 12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);z-index:7;max-width:520px;margin:0 auto}
 #inst.show{display:flex}#inst img{width:42px;height:42px;border-radius:11px}#inst div{flex:1;font-size:13.5px;line-height:1.5}#inst b{display:block;font-size:14.5px}
 #inst .x{background:none;border:0;font-size:20px;color:#5d6e80;cursor:pointer;padding:4px 8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -51,10 +51,10 @@ function load(){
   if(!navigator.onLine){$("off").classList.add("show");return;}
   $("off").classList.remove("show");$("splash").classList.remove("hide");
   const src=new URLSearchParams(location.search),qs=new URLSearchParams();
-  ["t","r","nc","page"].forEach(k=>{const v=src.get(k);if(v)qs.set(k,v);});
+  ["t","r","nc","np","q","page"].forEach(k=>{const v=src.get(k);if(v)qs.set(k,v);});
   /* الرابط الشخصي القادم من البريد يُحفظ لتذكّر الدخول */
   if(src.get("t"))store.set("rp_t",src.get("t"));
-  if(!qs.get("t")&&!qs.get("r")&&!qs.get("page")){const t=store.get("rp_t");if(t)qs.set("t",t);}
+  if(!qs.get("t")&&!qs.get("r")&&!qs.get("q")&&!qs.get("page")){const t=store.get("rp_t");if(t)qs.set("t",t);}
   qs.set("app","1");
   /* نزيل الرمز من شريط العنوان بعد قراءته */
   if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
